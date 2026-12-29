@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Хроніки Згаслого Ліхтаря</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div id="game-container">
+    <header id="game-title">
+      <h1>✦ Хроніки Згаслого Ліхтаря ✦</h1>
+    </header>
+
+    <div id="hud">
+      <div id="hud-hearts">
+        <span class="hud-label">Серця:</span>
+        <span id="hearts-display"></span>
+      </div>
+      <div id="hud-dust">
+        <span class="hud-label">Пилок:</span>
+        <div id="dust-bar"><div id="dust-fill"></div></div>
+        <span id="dust-percent">100%</span>
+      </div>
+      <div id="hud-crystals">
+        <span class="hud-label">Кристали:</span>
+        <span id="crystals-display"></span>
+      </div>
+      <div id="hud-sector">
+        <span class="hud-label">Локація:</span>
+        <span id="sector-name">Галявина Дерева Світла</span>
+      </div>
+    </div>
+
+    <div id="canvas-wrapper">
+      <canvas id="game-canvas" width="960" height="600"></canvas>
+      <div id="dialog-box" class="hidden">
+        <div id="dialog-speaker"></div>
+        <div id="dialog-text"></div>
+        <div id="dialog-hint">Пробіл / Клік — далі</div>
+      </div>
+      <div id="game-over" class="hidden">
+        <h2 id="game-over-title"></h2>
+        <p id="game-over-text"></p>
+        <button id="restart-btn">↻ Почати знову</button>
+      </div>
+      <div id="victory" class="hidden">
+        <h2>✦ Світло повернулось! ✦</h2>
+        <p>Дерево Світла знову сяє, а ліс прокинувся від вікового сну.</p>
+        <button id="victory-restart-btn">↻ Грати знову</button>
+      </div>
+    </div>
+
+    <footer id="controls-hint">
+      <span><kbd>WASD</kbd> / <kbd>←↑↓→</kbd> — політ</span>
+      <span><kbd>Пробіл</kbd> — Спалах Світла (25% Пилку)</span>
+    </footer>
+  </div>
+
+  <script src="./js/world.js"></script>
+  <script src="./js/audio.js"></script>
+  <script src="./js/main.js"></script>
+</body>
+</html>
