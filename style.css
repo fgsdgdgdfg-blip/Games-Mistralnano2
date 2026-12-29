@@ -1,0 +1,261 @@
+/* ===== Хроніки Згаслого Ліхтаря — тёмна фентезійна стилізація ===== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: radial-gradient(ellipse at center, #1a1025 0%, #0d0814 60%, #050308 100%);
+  color: #e8dff5;
+  font-family: 'Segoe UI', 'Trebuchet MS', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+}
+
+#game-container {
+  width: 100%;
+  max-width: 1000px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+#game-title h1 {
+  font-size: 1.6rem;
+  font-weight: 300;
+  letter-spacing: 0.15em;
+  color: #c9a8ff;
+  text-shadow: 0 0 18px rgba(160, 100, 255, 0.55), 0 0 42px rgba(120, 60, 220, 0.3);
+  animation: titleGlow 4s ease-in-out infinite alternate;
+  text-align: center;
+}
+
+@keyframes titleGlow {
+  from { text-shadow: 0 0 14px rgba(160, 100, 255, 0.4), 0 0 36px rgba(120, 60, 220, 0.2); }
+  to   { text-shadow: 0 0 22px rgba(180, 130, 255, 0.7), 0 0 54px rgba(140, 80, 240, 0.4); }
+}
+
+/* ===== HUD ===== */
+
+#hud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  align-items: center;
+  justify-content: center;
+  background: rgba(30, 18, 48, 0.65);
+  border: 1px solid rgba(150, 110, 230, 0.25);
+  border-radius: 12px;
+  padding: 10px 22px;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.45), inset 0 0 18px rgba(120, 80, 200, 0.08);
+}
+
+.hud-label {
+  color: #9d86c9;
+  font-size: 0.8rem;
+  margin-right: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+#hud-hearts, #hud-dust, #hud-crystals, #hud-sector {
+  display: flex;
+  align-items: center;
+  font-size: 0.95rem;
+}
+
+#hearts-display { letter-spacing: 3px; font-size: 1.1rem; }
+.heart-full { color: #ff6b9d; text-shadow: 0 0 10px rgba(255, 107, 157, 0.7); }
+.heart-empty { color: #4a3a5e; }
+
+#dust-bar {
+  width: 130px;
+  height: 12px;
+  background: rgba(10, 6, 18, 0.8);
+  border: 1px solid rgba(150, 110, 230, 0.35);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+#dust-fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #ffd76a, #ffb347, #ffd76a);
+  background-size: 200% 100%;
+  border-radius: 6px;
+  transition: width 0.25s ease;
+  animation: dustShimmer 2.5s linear infinite;
+  box-shadow: 0 0 8px rgba(255, 200, 90, 0.6);
+}
+
+@keyframes dustShimmer {
+  from { background-position: 0% 0; }
+  to   { background-position: 200% 0; }
+}
+
+#dust-percent { margin-left: 8px; color: #ffd76a; font-size: 0.85rem; min-width: 38px; }
+
+#crystals-display { letter-spacing: 2px; font-size: 1.05rem; }
+.crystal-got { color: #7df9ff; text-shadow: 0 0 10px rgba(125, 249, 255, 0.8); }
+.crystal-missing { color: #3d3552; }
+
+#sector-name { color: #c9a8ff; font-style: italic; }
+
+/* ===== Canvas ===== */
+
+#canvas-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 960px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(150, 110, 230, 0.3);
+  box-shadow: 0 0 40px rgba(80, 40, 160, 0.25), 0 10px 40px rgba(0, 0, 0, 0.6);
+}
+
+#game-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #0a0614;
+  cursor: crosshair;
+}
+
+/* ===== Діалогове вікно ===== */
+
+#dialog-box {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  bottom: 4%;
+  background: linear-gradient(160deg, rgba(36, 22, 58, 0.95), rgba(18, 10, 32, 0.97));
+  border: 1px solid rgba(170, 130, 255, 0.4);
+  border-radius: 12px;
+  padding: 16px 22px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6), inset 0 0 24px rgba(120, 80, 200, 0.12);
+  backdrop-filter: blur(8px);
+  animation: dialogIn 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  z-index: 10;
+}
+
+#dialog-box.hidden { display: none; }
+
+@keyframes dialogIn {
+  from { opacity: 0; transform: translateY(24px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+#dialog-speaker {
+  color: #ffd76a;
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 6px;
+  text-shadow: 0 0 8px rgba(255, 200, 90, 0.4);
+}
+
+#dialog-text {
+  color: #e8dff5;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+#dialog-hint {
+  margin-top: 10px;
+  font-size: 0.75rem;
+  color: #8d76b8;
+  text-align: right;
+  animation: hintPulse 1.6s ease-in-out infinite;
+}
+
+@keyframes hintPulse {
+  0%, 100% { opacity: 0.45; }
+  50%      { opacity: 1; }
+}
+
+/* ===== Екрани гри (поразка / перемога) ===== */
+
+#game-over, #victory {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: rgba(8, 4, 16, 0.88);
+  backdrop-filter: blur(4px);
+  z-index: 20;
+  text-align: center;
+  padding: 20px;
+  animation: dialogIn 0.5s ease;
+}
+
+#game-over.hidden, #victory.hidden { display: none; }
+
+#game-over h2 { color: #ff6b9d; font-size: 2rem; text-shadow: 0 0 20px rgba(255, 107, 157, 0.5); }
+#victory h2 { color: #ffd76a; font-size: 2rem; text-shadow: 0 0 24px rgba(255, 215, 106, 0.6); animation: titleGlow 2s infinite alternate; }
+#game-over p, #victory p { color: #c9bce0; max-width: 480px; line-height: 1.6; }
+
+button {
+  margin-top: 8px;
+  padding: 12px 34px;
+  font-size: 1.05rem;
+  font-family: inherit;
+  color: #1a1025;
+  background: linear-gradient(135deg, #ffd76a, #ffb347);
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  box-shadow: 0 4px 18px rgba(255, 180, 70, 0.35);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+button:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 8px 28px rgba(255, 180, 70, 0.5);
+}
+
+button:active { transform: translateY(0) scale(0.98); }
+
+/* ===== Підказки керування ===== */
+
+#controls-hint {
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+  justify-content: center;
+  color: #8d76b8;
+  font-size: 0.85rem;
+}
+
+kbd {
+  background: rgba(60, 40, 100, 0.6);
+  border: 1px solid rgba(150, 110, 230, 0.35);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-family: inherit;
+  font-size: 0.8rem;
+  color: #c9a8ff;
+}
+
+/* ===== Адаптивність ===== */
+
+@media (max-width: 640px) {
+  #game-title h1 { font-size: 1.15rem; }
+  #hud { gap: 10px; padding: 8px 12px; }
+  .hud-label { font-size: 0.7rem; }
+  #dust-bar { width: 90px; }
+  #controls-hint { gap: 12px; font-size: 0.75rem; }
+  #dialog-text { font-size: 0.9rem; }
+}
